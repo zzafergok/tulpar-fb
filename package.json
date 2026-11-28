@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "TULPAR-FB (Frontend + Backend) is a domain-neutral Next.js 16 enterprise application foundation built to integrate with PostgreSQL-backed REST APIs (Node.js, Rust, Go, Python), featuring React 19, Zustand, TanStack React Query, BFF Auth Proxy, and HTTP Security Headers.",
+  "description": "TULPAR-FB: PostgreSQL tabanlı REST API'ler (Node.js, Rust, Go, Python) ile çalışan; Next.js 16, React 19, TypeScript, TanStack React Query, Zustand ve BFF Auth Proxy sunan kurumsal frontend şablonu.",
   "author": "Tulpar Team",
   "license": "MIT",
   "keywords": [
