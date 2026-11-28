@@ -1,0 +1,174 @@
+@import './palette.css';
+@import './typeset.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Disable default cross-fade so only the custom clip-path animation is visible */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@layer base {
+  .dark {
+    /* ── Dark Mode Semantic Variables (Tulpar Cosmic Midnight) ── */
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 40% 7.5%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 40% 7.5%;
+    --popover-foreground: 210 40% 98%;
+    --primary-500: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 25% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 25% 15%;
+    --muted-foreground: 215 18% 65%;
+    --accent: 222 25% 15%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 25% 16%;
+    --input: 222 25% 16%;
+    --ring: 217 91% 60%;
+    --chart-1: hsl(220 70% 50%);
+    --chart-2: hsl(160 60% 45%);
+    --chart-3: hsl(30 80% 55%);
+    --chart-4: hsl(280 65% 60%);
+    --chart-5: hsl(340 75% 55%);
+
+    /* ── Dark Mode: Brutalist Palette DEFAULT Overrides ── */
+    --void-black: 222 47% 3%;
+    --obsidian: 222 40% 7.5%;
+    --gunmetal: 222 25% 16%;
+    --titanium: 210 40% 98%;
+    --ash: 215 18% 55%;
+
+    /* ── Dark Mode: Brand Color Overrides (Tulpar Palette) ── */
+    --tulpar-blue: 217 91% 60%;
+    --tulpar-gold: 43 90% 55%;
+    --tulpar-firuze: 174 75% 45%;
+    --tulpar-cosmic: 222 47% 5%;
+    --signal-green: 145 63.4% 41.8%;
+    --alert-red: 0 78.7% 63.1%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background font-sans text-foreground antialiased selection:bg-tulpar-blue/20;
+  }
+}
+
+/* Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-gunmetal/60 transition-colors;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ash/50;
+}
+
+/* Hide Number Input Arrows */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Utility Utilities */
+.glass-panel-premium {
+  @apply border border-titanium/5 bg-obsidian shadow-xl;
+}
+
+/* Landing page grid — color adapts via --gunmetal CSS variable */
+.grid-pattern {
+  background-image:
+    linear-gradient(to right, hsl(var(--gunmetal) / 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--gunmetal) / 0.4) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+
+/* FAQ assistant radial glow — adapts via --tulpar-blue */
+.tulpar-glow-radial {
+  background: radial-gradient(
+    circle at center,
+    hsl(var(--tulpar-blue) / 0.15) 0%,
+    transparent 70%
+  );
+}
+
+/* Typography Overrides */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-medium tracking-tight;
+}
+
+code {
+  @apply font-mono text-xs;
+}
+
+.glass-panel {
+  background: rgba(15, 20, 25, 0.5);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-caret-blink {
+  animation: caret-blink 1.25s ease-out infinite;
+}
